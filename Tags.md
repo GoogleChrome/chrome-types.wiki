@@ -44,16 +44,16 @@ We hack in support here, again for the developer.chrome.com site, by adding a sp
 For example, we generate code like this:
 
 ```ts
-    /**
-     * Get a list of GATT services that are included by the given service.
-     *
-     * @chrome-returns-extra since Chrome 91
-     * @param serviceId The instance ID of the GATT service whose included services should be returned.
-     */
-    export function getIncludedServices(
+/**
+ * Get a list of GATT services that are included by the given service.
+ *
+ * @chrome-returns-extra since Chrome 91
+ * @param serviceId The instance ID of the GATT service whose included services should be returned.
+ */
+export function getIncludedServices(
 
-      serviceId: string,
-    ): Promise<Service[]>;
+  serviceId: string,
+): Promise<Service[]>;
 ```
 
 &hellip;to indicate that the return `Promise` was added in Chrome 91.
