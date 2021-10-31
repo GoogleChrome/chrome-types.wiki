@@ -62,6 +62,8 @@ Code which expands functions (both for optional arguments and `Promise`) support
 
 Chrome also has a complex [feature format](https://chromium.googlesource.com/chromium/src/+/main/chrome/common/extensions/api/_features.md) which describes API availability.
 
+Every API is specified under an "api:..." prefix, e.g., "api:accessibilityFeatures.screenMagnifier", and can have further dependencies that they must satisfy (e.g., "permission:accessibilityFeatures.read").
+
 The rendering code takes the feature format (included in the general bundle) and uses this to (a) hide or remove APIs and (b) annotate APIs with feature information.
 There's a class called `FeatureQuery` which performs basic filtering: e.g., APIs with an explicit allowlist are never rendered, as they're probably used only for internal extensions.
 
