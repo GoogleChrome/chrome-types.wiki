@@ -3,7 +3,9 @@ This wiki describes the design that parses Chrome's internal extension definitio
 ## Escalations
 
 This repository understands Chrome's extensions format and was built around ~Chrome 95's release (Oct 2021).
-If its GitHub Actions fails to run, this is likely because there's been an upstream change to the format.
+If its GitHub Actions fails to run, this is likely because there's been a change to the format by the Extensions team.
+
+If you're a Googler, escalate to that team via go/crx-team.
 
 ## Background
 
