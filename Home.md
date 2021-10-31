@@ -6,7 +6,7 @@ This repository understands Chrome's extensions format and was built around ~Chr
 If its GitHub Actions fails to run, this is likely because there's been a change to the format by the Extensions team.
 
 If you're a Googler, escalate to that team via go/crx-team.
-They may not understand _this_ code, but it's possible to bisect their changes to see what's new.
+They're not specifically responsible for this code, but it's possible to bisect their changes to Chromium to see what's changed.
 
 ## Background
 
