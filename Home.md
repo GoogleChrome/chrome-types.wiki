@@ -1,5 +1,10 @@
 This wiki describes the design that parses Chrome's internal extension definitions and emits ".d.ts" files (one for MV3+ extensions only, and one for all APIs including deprecated Platform Apps APIs.)
 
+## Escalations
+
+This repository understands Chrome's extensions format and was built around ~Chrome 95's release (Oct 2021).
+If its GitHub Actions fails to run, this is likely because there's been an upstream change to the format.
+
 ## Background
 
 Chromium has a file explaining their [internal extension definitions](https://chromium.googlesource.com/chromium/src/+/main/chrome/common/extensions/api/schemas.md).
@@ -27,6 +32,10 @@ The "tools/prepare.js" script generates a JSON bundle (defined in as `ProcessedA
 By default this will find Chrome's HEAD revision (so running this over time will generate _different_ results), but you can specify a numbered stable release, e.g. "tools/prepare.js 95" to generate the bundle for Chrome 95.
 This uses `git` directly to find the latest named tag for that release in Chrome's repositories and checks that revision out.
 This has been tested back to Chrome 42, but may work even earlier.
+
+As mentioned in Chrome's documentation, extension definitions are either in IDL or JSON.
+This prepare script runs Chrome's internal converter with Python (found in [tools/json_schema_compiler](https://chromium.googlesource.com/chromium/src/+/main/tools/json_schema_compiler) and some related paths) to convert all files to JSON before emitting the bundle.
+(This gives the repo its Python requirement).
 
 ### Render .d.ts
 
