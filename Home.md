@@ -27,7 +27,7 @@ This release will include an updated "package.json" file if a change is detected
 GitHub Actions will use this to publish a new version, or skip publishing if nothing has changed (the version is the same).
 
 **You can run this command without any special permissions.
-Check out the repo, run `npm ci`, and then `npm run build.`
+Check out the repo, run `npm ci`, and then `npm run build.`**
 
 It runs `tsc` on the generated TypeScript Definitions files, which can fail if the generated types are invalid.
 
