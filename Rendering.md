@@ -60,7 +60,7 @@ Code which expands functions (both for optional arguments and `Promise`) support
 
 ## Features
 
-While we generate APIs on their own, Chrome also has a complex [feature format](https://chromium.googlesource.com/chromium/src/+/main/chrome/common/extensions/api/_features.md) which describes API availability.
+Chrome also has a complex [feature format](https://chromium.googlesource.com/chromium/src/+/main/chrome/common/extensions/api/_features.md) which describes API availability.
 
 The rendering code takes the feature format (included in the general bundle) and uses this to (a) hide or remove APIs and (b) annotate APIs with feature information.
 There's a class called `FeatureQuery` which performs basic filtering: e.g., APIs with an explicit allowlist are never rendered, as they're probably used only for internal extensions.
@@ -68,3 +68,16 @@ There's a class called `FeatureQuery` which performs basic filtering: e.g., APIs
 The `RenderOverride.tagsFor` method returns tags that should be added to any symbol in the code, based largely on the feature data.
 See [[Tags]] for details.
 These can be user-read (and e.g. `@since` is very obvious) but are generated largely so that the developer.chrome.com repository can scan and ingest them for display.
+
+## History Data
+
+The generated history JSON from "tools/prepare-history.js" can be passed to "tools/render-tsd.js" so that the right tags can be generated for the code.
+Specify its path with `-s`.
+
+## Symbols
+
+The `RenderContext` class is also used by "tools/render-symbols.js" to just find all symbols in the code by traversal.
+Internally it generates but discards TypeScript output.
+This is just a way to find all the symbols in a certain release.
+
+It's important that this uses the same code and ID generation, as otherwise we can't correctly map up symbols when we _include_ history data (above).
